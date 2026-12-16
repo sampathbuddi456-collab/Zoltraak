@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0B141A"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="18dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Zoltraak Initialization"
+            android:textColor="#E9EDEF"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="16dp"
+            android:text="Configure your dual-AI profiles, local save directory, and private group lock."
+            android:textColor="#8696A0"
+            android:textSize="13.5sp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Your Display Name"
+            android:textColor="#AEBAC1"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/edtUserName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="14dp"
+            android:background="#1F2C34"
+            android:hint="Traveler"
+            android:inputType="textPersonName"
+            android:padding="12dp"
+            android:textColor="#E9EDEF"
+            android:textColorHint="#8696A0" />
+
+        <!-- AI 1 Profile Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:background="#1F2C34"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="12dp">
+
+            <ImageView
+                android:id="@+id/imgSetupAi1"
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:contentDescription="AI 1 Avatar"
+                android:scaleType="centerCrop" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="AI 1 Name (Practical / Fast)"
+                    android:textColor="#FF7043"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <EditText
+                    android:id="@+id/edtAi1Name"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Fern"
+                    android:inputType="textPersonName"
+                    android:textColor="#E9EDEF"
+                    android:textColorHint="#8696A0" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btnPickAi1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:backgroundTint="#2A3942"
+                android:text="Photo"
+                android:textColor="#E9EDEF" />
+        </LinearLayout>
+
+        <!-- AI 2 Profile Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="14dp"
+            android:background="#1F2C34"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="12dp">
+
+            <ImageView
+                android:id="@+id/imgSetupAi2"
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:contentDescription="AI 2 Avatar"
+                android:scaleType="centerCrop" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="AI 2 Name (Associative / Deep)"
+                    android:textColor="#53BDEB"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <EditText
+                    android:id="@+id/edtAi2Name"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Frieren"
+                    android:inputType="textPersonName"
+                    android:textColor="#E9EDEF"
+                    android:textColorHint="#8696A0" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btnPickAi2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:backgroundTint="#2A3942"
+                android:text="Photo"
+                android:textColor="#E9EDEF" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Group Chat Password (Saved as lock.hash)"
+            android:textColor="#AEBAC1"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/edtPassword"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:background="#1F2C34"
+            android:hint="Minimum 4 characters"
+            android:inputType="textPassword"
+            android:padding="12dp"
+            android:textColor="#E9EDEF"
+            android:textColorHint="#8696A0" />
+
+        <CheckBox
+            android:id="@+id/chkFingerprint"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="14dp"
+            android:buttonTint="#00A884"
+            android:text="Enable fingerprint unlock for Group Chat"
+            android:textColor="#E9EDEF" />
+
+        <TextView
+            android:id="@+id/txtStorageStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:text="All Files Access: Checking..."
+            android:textColor="#00A884"
+            android:textSize="12.5sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="18dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnGrantStorage"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:backgroundTint="#2A3942"
+                android:text="Storage Access"
+                android:textColor="#E9EDEF"
+                android:textSize="12sp" />
+
+            <Button
+                android:id="@+id/btnGrantBattery"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:layout_weight="1"
+                android:backgroundTint="#2A3942"
+                android:text="Unrestricted Battery"
+                android:textColor="#E9EDEF"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnCompleteSetup"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:backgroundTint="#00A884"
+            android:text="Save &amp; Awaken Zoltraak"
+            android:textColor="#0B141A"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+</ScrollView>
