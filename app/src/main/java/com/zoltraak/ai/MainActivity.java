@@ -32,7 +32,7 @@ import java.util.concurrent.Executor;
  * Main Zoltraak Dashboard:
  * - Shows live AI 1 (Fern) & AI 2 (Frieren) neural telemetry & circadian state
  * - Displays the live autonomous AI-to-AI backchannel conversation
- * - Gates the private Group Chat behind password / biometric authentication
+ * - Launches the v0.2 Android Permission Manager and gates the private Group Chat
  */
 public class MainActivity extends AppCompatActivity implements BrainEngine.Listener {
 
@@ -84,6 +84,7 @@ public class MainActivity extends AppCompatActivity implements BrainEngine.Liste
 
         Button btnOpenGroupChat = findViewById(R.id.btnOpenGroupChat);
         Button btnPulseBackchannel = findViewById(R.id.btnPulseBackchannel);
+        Button btnOpenPermissions = findViewById(R.id.btnOpenPermissions);
         Button btnEditProfiles = findViewById(R.id.btnEditProfiles);
 
         backchannelAdapter = new ChatAdapter(saveManager, new ChatAdapter.OnMessageActionListener() {
@@ -106,6 +107,9 @@ public class MainActivity extends AppCompatActivity implements BrainEngine.Liste
         btnOpenGroupChat.setOnClickListener(v -> authenticateAndOpenGroupChat());
         btnPulseBackchannel.setOnClickListener(v -> {
             new Thread(() -> brainEngine.stepAutonomousBackchannel()).start();
+        });
+        btnOpenPermissions.setOnClickListener(v -> {
+            startActivity(new Intent(this, PermissionManagerActivity.class));
         });
         btnEditProfiles.setOnClickListener(v -> {
             startActivity(new Intent(this, SetupActivity.class));
