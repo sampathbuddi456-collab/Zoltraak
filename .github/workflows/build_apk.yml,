@@ -1,8 +1,8 @@
-name: Build Zoltraak APK
+name: Build Zoltraak v0.1 Debug APK
 
 on:
   push:
-    branches: [ main ]
+    branches: [ "main", "master" ]
   workflow_dispatch:
 
 jobs:
@@ -19,24 +19,14 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Set up Python for Day-1 Seed Compiler
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-
-      - name: Compile Day-1 HDC Knowledge & Lexicon Seed
-        run: python3 scripts/compile_seed.py
-
-      - name: Set up Gradle
+      - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.9'
 
-      - name: Build Debug APK
-        run: gradle assembleDebug
+      - name: Build v0.1 Debug APK
+        run: gradle assembleDebug --stacktrace
 
-      - name: Upload Zoltraak APK
+      - name: Upload v0.1 Debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: Zoltraak-debug
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: Zoltraak-v0.1-debug
+          path: app/build/outputs/apk/debug/*.apk
