@@ -1,4 +1,4 @@
-name: Build Zoltraak v0.1 Debug APK
+name: Build Zoltraak v0.2 Debug APK
 
 on:
   push:
@@ -39,13 +39,13 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Build v0.1 Debug APK
+      - name: Build v0.2 Debug APK
         run: gradle assembleDebug --stacktrace
 
-      - name: Upload v0.1 APK and Permanent Keystore
+      - name: Upload v0.2 APK and Permanent Keystore
         uses: actions/upload-artifact@v4
         with:
-          name: Zoltraak-v0.1-debug
+          name: Zoltraak-v0.2-debug
           path: |
             app/build/outputs/apk/debug/*.apk
             app/zoltraak.jks
