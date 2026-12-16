@@ -28,12 +28,6 @@ import java.util.Date;
 import java.util.Locale;
 import java.util.concurrent.Executor;
 
-/**
- * Main Zoltraak Dashboard:
- * - Shows live AI 1 (Fern) & AI 2 (Frieren) neural telemetry & circadian state
- * - Displays the live autonomous AI-to-AI backchannel conversation
- * - Launches the v0.2 Android Permission Manager and gates the private Group Chat
- */
 public class MainActivity extends AppCompatActivity implements BrainEngine.Listener {
 
     private SaveManager saveManager;
@@ -61,9 +55,10 @@ public class MainActivity extends AppCompatActivity implements BrainEngine.Liste
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        CrashActivity.install(getApplicationContext());
         super.onCreate(savedInstanceState);
-        saveManager = new SaveManager(this);
 
+        saveManager = new SaveManager(this);
         if (!saveManager.isSetupComplete()) {
             startActivity(new Intent(this, SetupActivity.class));
             finish();
@@ -71,7 +66,14 @@ public class MainActivity extends AppCompatActivity implements BrainEngine.Liste
         }
 
         setContentView(R.layout.activity_main);
-        ContextCompat.startForegroundService(this, new Intent(this, ZoltraakBrainService.class));
+
+        try {
+            ContextCompat.startForegroundService(this, new Intent(this, ZoltraakBrainService.class));
+        } catch (Exception e) {
+            CrashActivity.writeCrashToDisk("Service start warning: " + e);
+            Toast.makeText(this, "Service notice: " + e.getMessage(), Toast.LENGTH_LONG).show();
+        }
+
         brainEngine = BrainEngine.getInstance(this);
 
         txtCircadianBadge = findViewById(R.id.txtCircadianBadge);
@@ -95,7 +97,9 @@ public class MainActivity extends AppCompatActivity implements BrainEngine.Liste
 
             @Override
             public void onSpeakMessage(ChatMessage msg) {
-                brainEngine.getVoiceController().speak(msg.senderId, msg.text);
+                if (brainEngine != null) {
+                    brainEngine.getVoiceController().speak(msg.senderId, msg.text);
+                }
             }
         });
 
@@ -106,14 +110,14 @@ public class MainActivity extends AppCompatActivity implements BrainEngine.Liste
 
         btnOpenGroupChat.setOnClickListener(v -> authenticateAndOpenGroupChat());
         btnPulseBackchannel.setOnClickListener(v -> {
-            new Thread(() -> brainEngine.stepAutonomousBackchannel()).start();
+            if (brainEngine != null) {
+                new Thread(() -> brainEngine.stepAutonomousBackchannel()).start();
+            }
         });
-        btnOpenPermissions.setOnClickListener(v -> {
-            startActivity(new Intent(this, PermissionManagerActivity.class));
-        });
-        btnEditProfiles.setOnClickListener(v -> {
-            startActivity(new Intent(this, SetupActivity.class));
-        });
+        btnOpenPermissions.setOnClickListener(v ->
+                startActivity(new Intent(this, PermissionManagerActivity.class)));
+        btnEditProfiles.setOnClickListener(v ->
+                startActivity(new Intent(this, SetupActivity.class)));
     }
 
     @Override
