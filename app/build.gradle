@@ -14,8 +14,21 @@ android {
         versionName "0.1"
     }
 
+    signingConfigs {
+        zoltraakKey {
+            storeFile file("zoltraak.jks")
+            storePassword "zoltraak_pass"
+            keyAlias "zoltraak"
+            keyPassword "zoltraak_pass"
+        }
+    }
+
     buildTypes {
+        debug {
+            signingConfig signingConfigs.zoltraakKey
+        }
         release {
+            signingConfig signingConfigs.zoltraakKey
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
