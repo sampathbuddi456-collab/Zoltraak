@@ -58,7 +58,15 @@
         <activity
             android:name=".PermissionManagerActivity"
             android:exported="false" />
+        
+        <activity
+            android:name=".PermissionManagerActivity"
+            android:exported="false" />
 
+        <activity
+            android:name=".CrashActivity"
+            android:exported="false" />
+        
         <service
             android:name=".ZoltraakBrainService"
             android:enabled="true"
