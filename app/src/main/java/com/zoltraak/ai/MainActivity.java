@@ -18,6 +18,8 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.biometric.BiometricManager;
 import androidx.biometric.BiometricPrompt;
 import androidx.core.content.ContextCompat;
+import androidx.core.view.GravityCompat;
+import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -34,6 +36,7 @@ public class MainActivity extends AppCompatActivity implements BrainEngine.Liste
     private BrainEngine brainEngine;
     private ChatAdapter backchannelAdapter;
 
+    private DrawerLayout drawerLayout;
     private TextView txtCircadianBadge;
     private TextView txtSaveStatus;
     private TextView txtAi1Stats;
@@ -76,6 +79,7 @@ public class MainActivity extends AppCompatActivity implements BrainEngine.Liste
 
         brainEngine = BrainEngine.getInstance(this);
 
+        drawerLayout = findViewById(R.id.drawerLayout);
         txtCircadianBadge = findViewById(R.id.txtCircadianBadge);
         txtSaveStatus = findViewById(R.id.txtSaveStatus);
         txtAi1Stats = findViewById(R.id.txtAi1Stats);
@@ -84,12 +88,11 @@ public class MainActivity extends AppCompatActivity implements BrainEngine.Liste
         imgDashAi2 = findViewById(R.id.imgDashAi2);
         rvBackchannel = findViewById(R.id.rvBackchannel);
 
+        Button btnMenuDrawer = findViewById(R.id.btnMenuDrawer);
         Button btnOpenGroupChat = findViewById(R.id.btnOpenGroupChat);
         Button btnPulseBackchannel = findViewById(R.id.btnPulseBackchannel);
-        Button btnOpenPermissions = findViewById(R.id.btnOpenPermissions);
         Button btnOpenModelManager = findViewById(R.id.btnOpenModelManager);
-        btnOpenModelManager.setOnClickListener(v ->
-                startActivity(new Intent(this, ModelManagerActivity.class)));
+        Button btnOpenPermissions = findViewById(R.id.btnOpenPermissions);
         Button btnEditProfiles = findViewById(R.id.btnEditProfiles);
 
         backchannelAdapter = new ChatAdapter(saveManager, new ChatAdapter.OnMessageActionListener() {
@@ -111,16 +114,40 @@ public class MainActivity extends AppCompatActivity implements BrainEngine.Liste
         rvBackchannel.setLayoutManager(lm);
         rvBackchannel.setAdapter(backchannelAdapter);
 
+        btnMenuDrawer.setOnClickListener(v -> {
+            if (drawerLayout != null) {
+                drawerLayout.openDrawer(GravityCompat.START);
+            }
+        });
+
         btnOpenGroupChat.setOnClickListener(v -> authenticateAndOpenGroupChat());
         btnPulseBackchannel.setOnClickListener(v -> {
             if (brainEngine != null) {
                 new Thread(() -> brainEngine.stepAutonomousBackchannel()).start();
             }
         });
-        btnOpenPermissions.setOnClickListener(v ->
-                startActivity(new Intent(this, PermissionManagerActivity.class)));
-        btnEditProfiles.setOnClickListener(v ->
-                startActivity(new Intent(this, SetupActivity.class)));
+
+        btnOpenModelManager.setOnClickListener(v -> {
+            if (drawerLayout != null) drawerLayout.closeDrawer(GravityCompat.START);
+            startActivity(new Intent(this, ModelManagerActivity.class));
+        });
+        btnOpenPermissions.setOnClickListener(v -> {
+            if (drawerLayout != null) drawerLayout.closeDrawer(GravityCompat.START);
+            startActivity(new Intent(this, PermissionManagerActivity.class));
+        });
+        btnEditProfiles.setOnClickListener(v -> {
+            if (drawerLayout != null) drawerLayout.closeDrawer(GravityCompat.START);
+            startActivity(new Intent(this, SetupActivity.class));
+        });
+    }
+
+    @Override
+    public void onBackPressed() {
+        if (drawerLayout != null && drawerLayout.isDrawerOpen(GravityCompat.START)) {
+            drawerLayout.closeDrawer(GravityCompat.START);
+        } else {
+            super.onBackPressed();
+        }
     }
 
     @Override
@@ -148,8 +175,8 @@ public class MainActivity extends AppCompatActivity implements BrainEngine.Liste
         String ai1Name = cfg.optString("ai1Name", "Fern");
         String ai2Name = cfg.optString("ai2Name", "Frieren");
 
-        AvatarHelper.bindAvatar(imgDashAi1, saveManager.getAvatarFile(true), ai1Name, Color.parseColor("#FF7043"));
-        AvatarHelper.bindAvatar(imgDashAi2, saveManager.getAvatarFile(false), ai2Name, Color.parseColor("#53BDEB"));
+        AvatarHelper.bindAvatar(imgDashAi1, saveManager.getAvatarFile(true), ai1Name, Color.parseColor("#F2B8B5"));
+        AvatarHelper.bindAvatar(imgDashAi2, saveManager.getAvatarFile(false), ai2Name, Color.parseColor("#A8C7FA"));
     }
 
     private void refreshDashboardStats() {
@@ -160,7 +187,7 @@ public class MainActivity extends AppCompatActivity implements BrainEngine.Liste
 
         boolean dreaming = brainEngine.isDreamingActive();
         txtCircadianBadge.setText(dreaming ? "DREAMING (11 PM – 5 AM)" : "AWAKE & OBSERVING");
-        txtCircadianBadge.setTextColor(dreaming ? Color.parseColor("#B39DDB") : Color.parseColor("#66BB6A"));
+        txtCircadianBadge.setTextColor(dreaming ? Color.parseColor("#B39DDB") : Color.parseColor("#81C995"));
 
         AiOneMind m1 = brainEngine.getAiOne();
         AiTwoMind m2 = brainEngine.getAiTwo();
@@ -176,7 +203,7 @@ public class MainActivity extends AppCompatActivity implements BrainEngine.Liste
         long lastSave = brainEngine.getLastSaveTimestampMs();
         String saveStr = (lastSave > 0) ? saveTimeFmt.format(new Date(lastSave)) : "Syncing...";
         txtSaveStatus.setText("Shared Knowledge: " + brainEngine.getSharedKnowledgeCount()
-                + " vectors  |  Last Auto-Save: " + saveStr);
+                + " vectors  |  Auto-Save: " + saveStr);
     }
 
     private void authenticateAndOpenGroupChat() {
