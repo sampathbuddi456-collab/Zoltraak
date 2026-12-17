@@ -2,6 +2,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- Optional: Only used by ModelManagerActivity when downloading a model -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
     <!-- Persistent Save Storage (Documents/Zoltraak_Save) -->
     <uses-permission
         android:name="android.permission.MANAGE_EXTERNAL_STORAGE"
@@ -61,6 +64,10 @@
             android:exported="false" />
 
         <activity
+            android:name=".ModelManagerActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".CrashActivity"
             android:exported="false" />
 
@@ -83,7 +90,7 @@
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
             </intent-filter>
         </receiver>
-        
+
         <receiver
             android:name=".ScheduleAlarmReceiver"
             android:enabled="true"
