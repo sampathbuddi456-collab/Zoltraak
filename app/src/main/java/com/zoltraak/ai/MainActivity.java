@@ -87,6 +87,9 @@ public class MainActivity extends AppCompatActivity implements BrainEngine.Liste
         Button btnOpenGroupChat = findViewById(R.id.btnOpenGroupChat);
         Button btnPulseBackchannel = findViewById(R.id.btnPulseBackchannel);
         Button btnOpenPermissions = findViewById(R.id.btnOpenPermissions);
+        Button btnOpenModelManager = findViewById(R.id.btnOpenModelManager);
+        btnOpenModelManager.setOnClickListener(v ->
+                startActivity(new Intent(this, ModelManagerActivity.class)));
         Button btnEditProfiles = findViewById(R.id.btnEditProfiles);
 
         backchannelAdapter = new ChatAdapter(saveManager, new ChatAdapter.OnMessageActionListener() {
