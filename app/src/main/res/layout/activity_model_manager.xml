@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#131314"
+    android:orientation="vertical">
+
+    <!-- Minimal Top Bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:background="#131314"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="12dp"
+        android:paddingEnd="16dp">
+
+        <Button
+            android:id="@+id/btnModelBack"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:backgroundTint="#1E1F20"
+            android:text="Back"
+            android:textColor="#E3E3E3"
+            android:textSize="13sp" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:text="Offline AI Model"
+            android:textColor="#E3E3E3"
+            android:textSize="19sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Current Model Status Card -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="#1E1F20"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="LOCAL MODEL STATUS"
+                    android:textColor="#9AA0A6"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/txtModelStatus"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="Not Downloaded"
+                    android:textColor="#F28B82"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/txtModelPath"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="Storage: Documents/Zoltraak_Save/models/"
+                    android:textColor="#C4C7C5"
+                    android:textSize="12.5sp" />
+
+                <Button
+                    android:id="@+id/btnDeleteModel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:layout_marginTop="12dp"
+                    android:backgroundTint="#3C2323"
+                    android:text="Delete Local Model"
+                    android:textColor="#F28B82"
+                    android:textSize="12.5sp" />
+            </LinearLayout>
+
+            <!-- Download Form Card -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="#1E1F20"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="DOWNLOAD PRE-TRAINED MODEL"
+                    android:textColor="#9AA0A6"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="Paste a direct HTTPS link to a compatible MediaPipe .task / .bin model file. Both Fern and Frieren will share this single file offline."
+                    android:textColor="#C4C7C5"
+                    android:textSize="13sp" />
+
+                <EditText
+                    android:id="@+id/edtModelUrl"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:background="#282A2C"
+                    android:hint="https://.../model.task"
+                    android:inputType="textUri"
+                    android:padding="12dp"
+                    android:textColor="#E3E3E3"
+                    android:textColorHint="#8E918F"
+                    android:textSize="13.5sp" />
+
+                <EditText
+                    android:id="@+id/edtModelFilename"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:background="#282A2C"
+                    android:hint="File name (e.g. zoltraak_model.task)"
+                    android:inputType="text"
+                    android:padding="12dp"
+                    android:textColor="#E3E3E3"
+                    android:textColorHint="#8E918F"
+                    android:textSize="13.5sp" />
+
+                <ProgressBar
+                    android:id="@+id/progressModelDownload"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="8dp"
+                    android:layout_marginTop="16dp"
+                    android:max="100"
+                    android:progress="0"
+                    android:progressTint="#A8C7FA"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/txtDownloadProgress"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="Ready to download."
+                    android:textColor="#C4C7C5"
+                    android:textSize="12.5sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/btnStartDownload"
+                        android:layout_width="0dp"
+                        android:layout_height="46dp"
+                        android:layout_weight="1"
+                        android:backgroundTint="#A8C7FA"
+                        android:text="Download Model"
+                        android:textColor="#062E6F"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <Button
+                        android:id="@+id/btnCancelDownload"
+                        android:layout_width="wrap_content"
+                        android:layout_height="46dp"
+                        android:layout_marginStart="8dp"
+                        android:backgroundTint="#303134"
+                        android:text="Cancel"
+                        android:textColor="#E3E3E3"
+                        android:textSize="13.5sp"
+                        android:visibility="gone" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Quick Tip Card -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="#1E1F20"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Already downloaded a model in Chrome? Move it into Internal Storage / Documents / Zoltraak_Save / models / and type its exact file name above—Zoltraak will detect it automatically."
+                    android:textColor="#9AA0A6"
+                    android:textSize="12.5sp" />
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
